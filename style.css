@@ -144,7 +144,6 @@ textarea:focus-visible, select:focus-visible {
   left: clamp(20px, 7vw, 110px); top: calc(var(--nav-h) + 9vh);
   max-width: 560px;
 }
-.beat-hero .mark { width: 76px; height: 76px; margin-bottom: 22px; }
 .beat-hero .number {
   display: block; font-weight: 600;
   color: var(--red-bright); font-size: clamp(1rem, 1.6vw, 1.2rem); letter-spacing: -0.01em; margin-bottom: 8px;
@@ -177,9 +176,10 @@ textarea:focus-visible, select:focus-visible {
 
 @media (max-width: 760px) {
   .loader { left: 50%; top: 62%; }
+  .stage .fallback { align-items: flex-end; padding-bottom: 14vh; }
+  .stage .fallback img { width: min(46vw, 200px); }
   .beat-hero { left: 22px; right: 22px; top: calc(var(--nav-h) + 4vh); }
-  .beat-hero .mark { width: 60px; height: 60px; margin-bottom: 14px; }
-  .beat-hero .lede { margin: 16px 0 22px; }
+    .beat-hero .lede { margin: 16px 0 22px; }
   .beat-side, .beat-side.left, .beat-side.right {
     left: 22px; right: 22px; top: auto; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); max-width: none;
   }
@@ -217,9 +217,7 @@ textarea:focus-visible, select:focus-visible {
 .section { padding: clamp(72px, 10vw, 120px) 0; }
 .section.tight { padding: clamp(48px, 7vw, 80px) 0; }
 .section + .section.join { padding-top: 0; }
-.eyebrow { font-size: 0.95rem; font-weight: 600; letter-spacing: -0.01em; color: var(--red-bright); display: block; margin-bottom: 12px; }
-.eyebrow::first-letter { text-transform: uppercase; }
-.section-head { max-width: 640px; margin-bottom: 40px; }
+.section-head { max-width: 640px; margin-bottom: 32px; }
 .section-head h2 { margin-bottom: 0; }
 
 /* spec strip */
@@ -251,7 +249,6 @@ textarea:focus-visible, select:focus-visible {
   padding: clamp(48px, 7vw, 84px) clamp(24px, 5vw, 56px);
   text-align: center;
 }
-.cta .eyebrow { color: #ffc2c7; }
 .cta h2 { margin-bottom: 14px; }
 .cta p { color: #dbe6f7; max-width: 30em; margin: 0 auto 28px; font-size: 1.12rem; }
 .cta .btn-ghost { background: #fff; color: var(--navy); }
@@ -297,14 +294,10 @@ textarea:focus-visible, select:focus-visible {
 .panel h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); margin-bottom: 24px; }
 
 .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
-.ticks li { position: relative; padding-left: 30px; color: #d3dff0; line-height: 1.5; }
+.ticks li { position: relative; padding-left: 24px; color: #d3dff0; line-height: 1.5; }
 .ticks li::before {
-  content: ""; position: absolute; left: 0; top: 0.3em; width: 18px; height: 18px; border-radius: 50%;
-  background: var(--red);
-}
-.ticks li::after {
-  content: ""; position: absolute; left: 6px; top: 0.46em; width: 5px; height: 9px;
-  border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg);
+  content: ""; position: absolute; left: 4px; top: 0.62em; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--red-bright);
 }
 
 .info-list { list-style: none; margin: 28px 0 0; padding: 0; border-top: 1px solid var(--line); }
