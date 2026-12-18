@@ -64,7 +64,7 @@
       window.location.href = "mailto:" + to + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
       var status = form.querySelector(".form-status");
       if (status) {
-        status.textContent = "Opening your email app with this message pre-filled. If nothing opens, email us directly using the address on this page.";
+        status.textContent = "Opening your email app with this message pre-filled. If nothing opens, check that your device has a default email app set up.";
         status.classList.add("show");
       }
     });

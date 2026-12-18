@@ -14,5 +14,4 @@ Copy one `<div class="member">…</div>` block in `index.html`, change the photo
 Keep Titus Li and Akshaj Sharma at the bottom of the list.
 
 ## Still to fill in
-Search `index.html` for `class="ph"` — those are placeholders (team email, sponsor email, meeting location, 501(c)(3) wording).
-Also update the `data-mailto` addresses on both forms.
+Both forms (Sponsors and Contact) still point their `data-mailto` at placeholder addresses. Replace them with real team and sponsor inboxes.
