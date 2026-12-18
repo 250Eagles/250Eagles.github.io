@@ -260,7 +260,7 @@
     // Opened by double-clicking index.html (file://): browsers block fetch() there,
     // so load the same model from a script file instead, which is allowed.
     if (location.protocol === "file:") {
-      loaderText.textContent = "LOADING ROBOT CAD";
+      loaderText.textContent = "Loading robot…";
       var sc = document.createElement("script");
       sc.src = "assets/robot-data.js";
       sc.onload = function () { if (window.ROBOT_GLB_B64) load(); else failGracefully("robot-data.js loaded but was empty"); };

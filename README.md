@@ -3,7 +3,7 @@
 Static site for GitHub Pages. No build step.
 
 - `index.html` — all four pages (Home, Team, Sponsors, Contact). Links like `#team` open a page directly.
-- `style.css` — all styling.
+- `style.css` — all styling (Apple-style system font and layout in team navy/blue/red; no external fonts).
 - `script.js` — page switching and the mailto contact/sponsor forms.
 - `robot.js` — the 3D robot on the home page.
 - `assets/robot.glb` — the robot model, converted from our CAD (STEP) file and compressed (meshopt).
@@ -13,5 +13,5 @@ Static site for GitHub Pages. No build step.
 Copy one `<div class="member">…</div>` block in `index.html`, change the photo path, role, and name.
 Keep Titus Li and Akshaj Sharma at the bottom of the list.
 
-## Still to fill in
-Both forms (Sponsors and Contact) still point their `data-mailto` at placeholder addresses. Replace them with real team and sponsor inboxes.
+## Contact
+Both forms open an email to 250eaglesfirsttechchallenge@gmail.com (set in each form's `data-mailto`).

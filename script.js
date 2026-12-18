@@ -6,7 +6,6 @@
 (function () {
   "use strict";
   var PAGES = ["home", "team", "sponsors", "contact"];
-  var SHEET_LABELS = { home: "Home · 1/4", team: "Team · 2/4", sponsors: "Sponsors · 3/4", contact: "Contact · 4/4" };
   var PAGE_TITLES = {
     home: "Team 36855 — 250 Eagles — FTC Robotics",
     team: "Team — Team 36855 250 Eagles",
@@ -24,8 +23,6 @@
       if (tab.getAttribute("data-page") === name) tab.setAttribute("aria-current", "page");
       else tab.removeAttribute("aria-current");
     });
-    var sheet = document.getElementById("sheet-label");
-    if (sheet) sheet.textContent = SHEET_LABELS[name];
     document.title = PAGE_TITLES[name];
     if (!opts || !opts.keepScroll) window.scrollTo(0, 0);
     document.dispatchEvent(new CustomEvent("pagechange", { detail: name }));
