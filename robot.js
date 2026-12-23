@@ -14,6 +14,7 @@
   var loaderEl = document.getElementById("loader");
   var loaderFill = document.getElementById("loader-fill");
   var loaderText = document.getElementById("loader-text");
+  var hwCount = document.getElementById("hw-count"), HW_TOTAL = 723, shownCount = HW_TOTAL;
   var cue = document.getElementById("scroll-cue");
   var beats = Array.prototype.slice.call(document.querySelectorAll(".beat"));
   if (!stage || !canvas) return;
@@ -27,6 +28,7 @@
 
   function failGracefully(msg) {
     stage.classList.add("no-webgl");
+    story.classList.add("static");   // no robot: drop the long scroll
     loaderEl.classList.add("done");
     if (msg) console.warn(msg);
   }
@@ -226,7 +228,7 @@
   var ready = false, readyAt = 0;
   function setProgress(f) { loaderFill.style.width = Math.round(f * 100) + "%"; }
   function parseModel(buffer) {
-    loaderText.textContent = "ASSEMBLING";
+    loaderText.textContent = "Assembling…";
     var gl = new THREE.GLTFLoader();
     gl.setMeshoptDecoder(MeshoptDecoder);
     gl.parse(buffer, "", function (gltf) {
@@ -446,7 +448,7 @@
   });
 
   // ----- render loop: only while the home story is on screen -----
-  var visible = true, homeShown = true, running = false, smooth = -1, t0 = performance.now(), active = -1;
+  var visible = true, homeShown = true, running = false, smooth = -1, last = 0, t0 = performance.now(), active = -1;
   new IntersectionObserver(function (es) { visible = es[0].isIntersecting; kick_(); }, { threshold: 0 }).observe(story);
   document.addEventListener("pagechange", function (e) { homeShown = e.detail === "home"; if (homeShown) { resize(); } kick_(); });
   addEventListener("scroll", kick_, { passive: true });
@@ -459,7 +461,9 @@
     var t = (now - t0) / 1000;
     var target = storyProgress();
     if (smooth < 0) smooth = target;
-    smooth += (target - smooth) * (reduce ? 1 : 0.09);
+    // time-based easing, so slow devices keep up with the scroll
+    var dt = Math.min(0.25, Math.max(0.001, (now - last) / 1000)); last = now;
+    smooth += (target - smooth) * (reduce ? 1 : 1 - Math.exp(-5.6 * dt));
     mx += (tmx - mx) * 0.05; my += (tmy - my) * 0.05;
     var p = smooth;
 
@@ -494,6 +498,11 @@
     var ex = cl(exIn - exOut);
     body.uB.value = ex;                                   // structural parts, staggered per subsystem
     var hwEx = cl(ss(0.35, 1, exIn) - exOut);             // screws go last
+    // the number counts up as the screws actually come off the robot
+    if (hwCount) {
+      var n = reduce ? HW_TOTAL : Math.round(HW_TOTAL * ss(0.35, 1, exIn));
+      if (n !== shownCount) { shownCount = n; hwCount.textContent = n; }
+    }
     var intro = 0;
     if (ready && !reduce) intro = 1 - ss(0, 1, (now - readyAt) / 2200);
     var amt = Math.max(hwEx * 2.6, intro * 3.4);

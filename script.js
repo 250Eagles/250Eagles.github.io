@@ -66,4 +66,16 @@
       }
     });
   });
+
+  // Season road: draws once, the first time it scrolls into view.
+  // Without JS or with reduced motion it is simply shown complete.
+  var road = document.getElementById("road");
+  if (road && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    road.classList.add("wait");
+    var seen = new IntersectionObserver(function (es) {
+      if (!es.some(function (e) { return e.isIntersecting; })) return;
+      road.classList.remove("wait"); seen.disconnect();
+    }, { threshold: 0.4 });
+    seen.observe(road);
+  }
 })();

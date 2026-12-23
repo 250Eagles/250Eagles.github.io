@@ -17,6 +17,7 @@
   --red: #cd1825;            /* brand red: primary actions */
   --red-hover: #e0202e;
   --red-bright: #ff6b75;     /* red that reads on navy (text, 4.7:1+) */
+  --pollen: #ffd23f;         /* BIOBUZZ pollen ball: the season road only */
   --white: #f4f7fc;
   --sub: #9fb3d1;           /* secondary text, 6.1:1 on cards */
   --sub-2: #8ea3c6;         /* tertiary text, 5.1:1 on cards */
@@ -48,7 +49,7 @@ body {
 img { max-width: 100%; display: block; }
 a { color: var(--white); }
 p { color: var(--sub); margin: 0 0 1em; }
-h1, h2, h3 { font-family: var(--font-display); font-weight: 700; margin: 0; line-height: 1.05; letter-spacing: -0.03em; }
+h1, h2, h3 { text-wrap: balance; font-family: var(--font-display); font-weight: 700; margin: 0; line-height: 1.05; letter-spacing: -0.03em; }
 h2 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); }
 h3 { font-size: 1.1rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; }
 
@@ -97,6 +98,17 @@ textarea:focus-visible, select:focus-visible {
    PAGES (single-file app: one .page visible at a time)
    =========================================================== */
 .page[hidden] { display: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* entrances: short, once per page view, never blocking a click */
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+.beat-hero h1 .line { display: block; }
+.beat-hero > *:not(h1), .beat-hero .line, .subhero .wrap > * { animation: rise .3s cubic-bezier(.2,.7,.2,1) backwards; }
+.beat-hero .line:first-child { animation-delay: .06s; }
+.beat-hero .line:last-child { animation-delay: .12s; }
+.beat-hero .lede { animation-delay: .2s; }
+.beat-hero .btn-row { animation-delay: .26s; }
+.subhero .lede { animation-delay: .07s; }
 
 /* ===========================================================
    HOME — the scroll story
@@ -130,7 +142,9 @@ textarea:focus-visible, select:focus-visible {
 .loader.done { opacity: 0; pointer-events: none; }
 .stage .fallback { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; }
 .stage .fallback img { width: min(46vw, 360px); opacity: 0.9; }
-.stage.no-webgl .fallback { display: flex; }
+.stage.no-webgl .fallback { display: flex; justify-content: flex-end; padding-right: 9vw; }
+.story.static { height: 100vh; height: 100svh; }
+.story.static .scroll-cue { display: none; }
 
 /* text beats layered over the stage */
 .beat {
@@ -151,18 +165,18 @@ textarea:focus-visible, select:focus-visible {
 .beat-hero h1 { font-size: clamp(4rem, 10.5vw, 8.5rem); font-weight: 700; line-height: 0.92; letter-spacing: -0.045em; }
 .beat-hero .lede { margin: 26px 0 30px; font-size: clamp(1.02rem, 1.35vw, 1.2rem); line-height: 1.5; max-width: 28em; color: #c9d6ea; }
 
-.beat-side { top: 50%; max-width: 400px; }
+.beat-side { top: 50%; max-width: 420px; }
 .beat-side::before {
   content: ""; position: absolute; inset: -70px -90px; z-index: -1; pointer-events: none;
   background: radial-gradient(closest-side, rgba(6, 20, 44, 0.82), rgba(6, 20, 44, 0.5) 55%, rgba(6, 20, 44, 0));
 }
 .beat-side.on { transform: translateY(-50%); }
 .beat-side:not(.on) { transform: translateY(calc(-50% + 14px)); }
-.beat-side.right { right: clamp(20px, 7vw, 110px); }
+.beat-side.right { right: clamp(20px, 4vw, 80px); }
 .beat-side.left { left: clamp(20px, 7vw, 110px); }
 .beat-side .kicker { font-size: 0.9rem; font-weight: 600; color: var(--red-bright); margin-bottom: 12px; display: block; letter-spacing: -0.01em; }
-.beat-side h2 { font-size: clamp(2.3rem, 4.2vw, 3.6rem); margin-bottom: 16px; }
-.beat-side .big { font-family: var(--font-display); font-weight: 700; font-size: clamp(6rem, 13vw, 10.5rem); line-height: 0.85; letter-spacing: -0.05em; display: block; margin-bottom: 10px; }
+.beat-side h2 { font-size: clamp(2.1rem, 3.5vw, 2.9rem); margin-bottom: 16px; }
+.beat-side .big { font-family: var(--font-display); font-weight: 700; font-size: clamp(6rem, 13vw, 10.5rem); line-height: 0.85; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; display: block; margin-bottom: 10px; }
 .beat-side p { font-size: 1.05rem; }
 
 .scroll-cue {
@@ -176,7 +190,7 @@ textarea:focus-visible, select:focus-visible {
 
 @media (max-width: 760px) {
   .loader { left: 50%; top: 62%; }
-  .stage .fallback { align-items: flex-end; padding-bottom: 14vh; }
+  .stage.no-webgl .fallback { align-items: flex-end; justify-content: center; padding: 0 0 8vh; }
   .stage .fallback img { width: min(46vw, 200px); }
   .beat-hero { left: 22px; right: 22px; top: calc(var(--nav-h) + 4vh); }
     .beat-hero .lede { margin: 16px 0 22px; }
@@ -237,6 +251,50 @@ textarea:focus-visible, select:focus-visible {
 @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; } }
 .prose p { font-size: 1.15rem; line-height: 1.6; max-width: 36em; }
 .prose a { color: var(--white); text-underline-offset: 3px; text-decoration-color: var(--red-bright); }
+
+.split { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(20px, 6vw, 80px); align-items: start; }
+.split .prose p:last-child { margin-bottom: 0; }
+@media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+
+/* ---------- season road: a game ball rolls the route as the line draws ---------- */
+.season { background: var(--field); padding: clamp(72px, 10vw, 120px) 0; margin-bottom: clamp(24px, 4vw, 48px); }
+.season-intro { font-size: 1.15rem; margin: 16px 0 0; }
+.road {
+  --t: 1.5s; --ease: cubic-bezier(.45,.05,.3,1);
+  list-style: none; margin: 64px 0 0; padding: 0; position: relative;
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 32px;
+}
+.road::before {   /* the line runs from the first stop to the last */
+  content: ""; position: absolute; left: 12px; top: 11px; height: 2px;
+  width: calc((100% + 32px) * 2 / 3); background: var(--blue-bright);
+  transform-origin: left; transition: transform var(--t) var(--ease);
+}
+.road::after {    /* the ball */
+  content: ""; position: absolute; z-index: 2; top: 0; left: calc((100% + 32px) * 2 / 3); width: 24px; height: 24px; border-radius: 50%;
+  background: var(--pollen); transition: left var(--t) var(--ease), top var(--t) var(--ease);
+}
+.road li { position: relative; padding-top: 48px; }
+.road li::before {
+  content: ""; position: absolute; z-index: 1; left: 4px; top: 4px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--field); border: 2px solid var(--blue-bright);
+}
+.road li:last-child::before { display: none; }
+.road h3 { font-size: 1.3rem; margin-bottom: 8px; }
+.road p { margin: 0; max-width: 22em; }
+.road li > * { transition: opacity .3s ease-out, transform .3s ease-out; }
+.road li:nth-child(2) > * { transition-delay: .65s; }
+.road li:nth-child(3) > * { transition-delay: 1.3s; }
+.road.wait::before { transform: scaleX(0); }
+.road.wait::after { left: 0; }
+.road.wait li > * { opacity: 0; transform: translateY(12px); }
+@media (max-width: 760px) {
+  .road { grid-template-columns: 1fr; gap: 40px; margin-top: 48px; }
+  .road li { padding: 0 0 0 48px; min-height: 84px; }
+  .road::before { left: 11px; top: 12px; width: 2px; height: calc(100% - 84px); transform-origin: top; }
+  .road::after { left: 0; top: calc(100% - 84px); }
+  .road.wait::before { transform: scaleY(0); }
+  .road.wait::after { left: 0; top: 0; }
+}
 
 /* ---------- CTA ---------- */
 .cta { padding: clamp(24px, 4vw, 48px) 0 clamp(64px, 8vw, 96px); }
