@@ -340,9 +340,9 @@
     { label: DIMS.height, a: [HX + OFF, 0, -HZ],  b: [HX + OFF, H, -HZ],  ea: [HX, 0, -HZ], eb: [HX, H, -HZ] }
   ];
   var CALLOUTS = [
-    { at: [0, 1.49, -0.65], dx: -210, dy: -150, title: "Shooter", sub: "96 MM FLYWHEEL · ANGLED HOOD" },
-    { at: [0, 0.40, 1.05],  dx: -190, dy: 120,  title: "Intake", sub: "FULL-WIDTH FRONT INTAKE" },
-    { at: [HX - 0.1, 0.43, -0.3], dx: 170, dy: 150, title: "Six-wheel drive", sub: "6 × 96 MM WHEELS" }
+    { at: [0, 1.49, -0.65], dx: -210, dy: -150, title: "Shooter", sub: "96 mm flywheel, angled hood" },
+    { at: [0, 0.40, 1.05],  dx: -190, dy: 120,  title: "Intake", sub: "Full width of the robot" },
+    { at: [HX - 0.1, 0.43, -0.3], dx: 170, dy: 150, title: "Six-wheel drive", sub: "Six 96 mm wheels" }
   ];
   var dimLayer = el("g", {}), callLayer = el("g", {});
   var dimEls = DIMLINES.map(function (d) {

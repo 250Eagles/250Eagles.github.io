@@ -3,14 +3,15 @@
 Static site for GitHub Pages. No build step.
 
 - `index.html` — all four pages (Home, Team, Sponsors, Contact). Links like `#team` open a page directly.
-- `style.css` — all styling (Apple-style system font and layout in team navy/blue/red; no external fonts).
+- `style.css` — all styling. The four colors and two fonts are set at the top.
+- `assets/fonts/` — Big Shoulders and IBM Plex Sans (open licenses included).
 - `script.js` — page switching and the mailto contact/sponsor forms.
 - `robot.js` — the 3D robot on the home page.
 - `assets/robot.glb` — the robot model, converted from our CAD (STEP) file and compressed (meshopt).
 - `assets/team/` — member photos (filenames must match the `<img>` paths in `index.html`).
 
 ## Updating the roster
-Copy one `<div class="member">…</div>` block in `index.html`, change the photo path, role, and name.
+Copy one `<div class="person">…</div>` block in `index.html`, change the photo path, role, and name.
 Keep Titus Li and Akshaj Sharma at the bottom of the list.
 
 ## Contact

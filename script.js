@@ -7,10 +7,10 @@
   "use strict";
   var PAGES = ["home", "team", "sponsors", "contact"];
   var PAGE_TITLES = {
-    home: "Team 36855 — 250 Eagles — FTC Robotics",
-    team: "Team — Team 36855 250 Eagles",
-    sponsors: "Sponsors — Team 36855 250 Eagles",
-    contact: "Contact — Team 36855 250 Eagles"
+    home: "250 Eagles, FTC Team 36855",
+    team: "Team | 250 Eagles, FTC Team 36855",
+    sponsors: "Sponsors | 250 Eagles, FTC Team 36855",
+    contact: "Contact | 250 Eagles, FTC Team 36855"
   };
 
   function showPage(name, opts) {
