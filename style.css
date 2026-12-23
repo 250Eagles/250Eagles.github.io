@@ -27,7 +27,8 @@
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
-  margin: 0; background: var(--bg); color: var(--ink);
+  margin: 0; color: var(--ink);
+  background: linear-gradient(rgba(10, 32, 68, 0.055) 1px, transparent 1px) 0 0 / 32px 32px, linear-gradient(90deg, rgba(10, 32, 68, 0.055) 1px, transparent 1px) 0 0 / 32px 32px, var(--bg);
   font-family: var(--body); font-size: 17px; line-height: 1.6;
   -webkit-font-smoothing: antialiased; overflow-x: clip;
 }
@@ -83,6 +84,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   font: 600 1.02rem/1 var(--body); text-decoration: none; cursor: pointer;
   transition: background .18s ease-out, color .18s ease-out, border-color .18s ease-out;
 }
+.btn:active { transform: translateY(3px); }
 .btn-primary { background: var(--accent); color: var(--bg); }
 .btn-primary:hover { background: var(--ink); }
 .stage .btn-primary:hover { background: var(--bg); color: var(--ink); }
@@ -177,34 +179,57 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 @media (max-width: 860px) { .rail > .wrap { grid-template-columns: minmax(0, 1fr); } .rail h2 { position: static; } }
 
 /* ===========================================================
-   PLATES + SCREWS: every box is a part bolted to the page.
-   script.js puts four hex screws on anything with data-bolts.
+   PLATES + SCREWS: every box is a drilled plate, bolted down.
+   script.js puts four screws on anything with data-bolts.
    =========================================================== */
-.plate { position: relative; background: var(--surface); border: 2px solid var(--ink); border-radius: 10px; padding: clamp(52px, 5vw, 64px); }
-.rail.surface .plate { background: var(--bg); }
-[data-bolts] { position: relative; --screw: 28px; --inset: 12px; }
-.screw { position: absolute; z-index: 3; width: var(--screw); height: var(--screw); pointer-events: none; transform: rotate(var(--turn)); }
-.screw svg { display: block; width: 100%; height: 100%; }
-.screw .head { fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
-.screw .hex { fill: var(--ink); }
-.screw:nth-of-type(1) { left: var(--inset); top: var(--inset); --turn: 12deg; }
-.screw:nth-of-type(2) { right: var(--inset); bottom: var(--inset); --turn: 41deg; }
-.screw:nth-of-type(3) { right: var(--inset); top: var(--inset); --turn: -8deg; }
-.screw:nth-of-type(4) { left: var(--inset); bottom: var(--inset); --turn: 27deg; }
-.photo[data-bolts] { --screw: 22px; --inset: 8px; }
-.lead .photo[data-bolts] { --screw: 26px; --inset: 11px; }
-.cta[data-bolts] { --screw: clamp(26px, 3vw, 40px); --inset: clamp(14px, 1.8vw, 26px); }
+.plate {
+  position: relative; background: var(--surface); --hole: var(--bg);
+  border: 2px solid var(--ink); border-radius: 12px; box-shadow: 0 7px 0 var(--ink);
+  padding: 76px;
+}
+.rail.surface .plate { background: var(--bg); --hole: var(--surface); }
+/* rows of drilled holes: ::before is top and bottom, ::after is left and right */
+.plate::before, .plate::after, .cta::before {
+  content: ""; position: absolute; pointer-events: none;
+  --drill: radial-gradient(circle, var(--hole) 0 4.5px, var(--ink) 5px 6.5px, transparent 7px);
+}
+.plate::before { inset: 21px 64px; background: var(--drill) left top / 32px 14px, var(--drill) left bottom / 32px 14px; background-repeat: round no-repeat; }
+.plate::after { inset: 64px 21px; background: var(--drill) left top / 14px 32px, var(--drill) right top / 14px 32px; background-repeat: no-repeat round; }
+.cta::before { --hole: var(--ink); inset: calc(var(--inset) + var(--screw) / 2 - 7px) calc(var(--inset) + var(--screw) + 20px); background: var(--drill) left top / 40px 14px, var(--drill) left bottom / 40px 14px; background-repeat: round no-repeat; }
 
-/* tightened corner to corner, the way you bolt down a real plate */
-.loose .screw { opacity: 0; transform: rotate(calc(var(--turn) - 300deg)) scale(1.5); }
-.screw { transition: transform .5s cubic-bezier(.2,.7,.2,1), opacity .15s ease-out; }
-.screw:nth-of-type(2) { transition-delay: .12s; }
-.screw:nth-of-type(3) { transition-delay: .24s; }
-.screw:nth-of-type(4) { transition-delay: .36s; }
+[data-bolts] { position: relative; --screw: 38px; --inset: 9px; }
+.photo[data-bolts] { --screw: 28px; --inset: 7px; }
+.lead .photo[data-bolts] { --screw: 34px; --inset: 9px; }
+.cta[data-bolts] { --screw: 48px; --inset: 16px; }
+.photo { box-shadow: 0 0 0 2px var(--ink); }
+
+.screw { position: absolute; z-index: 3; width: var(--screw); height: var(--screw); pointer-events: none; filter: drop-shadow(0 2px 1.5px rgba(10, 32, 68, 0.45)); transition: transform .8s cubic-bezier(.3,.6,.2,1), opacity .15s ease-out; }
+.screw svg { display: block; width: 100%; height: 100%; }
+/* only the slot turns, so the light on the metal stays put */
+.screw .slot { transform-origin: 20px 20px; transform: rotate(var(--turn)); transition: transform .8s cubic-bezier(.3,.6,.2,1); transition-delay: inherit; }
+.screw:nth-of-type(1) { left: var(--inset); top: var(--inset); --turn: 14deg; }
+.screw:nth-of-type(2) { right: var(--inset); bottom: var(--inset); --turn: 52deg; transition-delay: .15s; }
+.screw:nth-of-type(3) { right: var(--inset); top: var(--inset); --turn: -21deg; transition-delay: .3s; }
+.screw:nth-of-type(4) { left: var(--inset); bottom: var(--inset); --turn: 33deg; transition-delay: .45s; }
+/* driven in corner to corner, the way you bolt down a real plate */
+.loose .screw { opacity: 0; transform: translateY(-10px) scale(1.5); }
+.loose .screw .slot { transform: rotate(calc(var(--turn) - 540deg)); }
+
+/* meshed gears: 24 and 12 teeth, so the small one turns twice as fast */
+.headstack { position: sticky; top: calc(var(--nav-h) + 32px); }
+.headstack h2 { position: static; }
+.gears { display: block; width: min(100%, 270px); height: auto; margin-top: 36px; overflow: visible; }
+.gears .big { fill: var(--surface); stroke: var(--ink); stroke-width: 2.5; }
+.gears .small { fill: var(--accent); stroke: var(--ink); stroke-width: 2.5; }
+.gears path { stroke-linejoin: round; }
+
+@media (max-width: 860px) { .headstack { position: static; } .gears { width: 190px; margin-top: 24px; } }
 @media (max-width: 640px) {
-  .plate { padding: 52px 24px; }
-  .photo[data-bolts], .lead .photo[data-bolts] { --screw: 20px; --inset: 7px; }
-  .cta { padding: 72px 0; }
+  .plate { padding: 68px 24px; }
+  .plate::after { display: none; }
+  .photo[data-bolts], .lead .photo[data-bolts] { --screw: 26px; --inset: 6px; }
+  .cta[data-bolts] { --screw: 38px; --inset: 10px; }
+  .cta { padding: 100px 0; }
 }
 
 /* season road: a red NECTAR ball rolls the route as the line draws */

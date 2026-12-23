@@ -88,9 +88,9 @@
     seen.observe(road);
   }
 
-  // Four hex screws on every box marked data-bolts. They twist in the
+  // Four cross-head screws on every box marked data-bolts. They twist in the
   // first time the box is seen; with reduced motion they are just there.
-  var SCREW = '<svg viewBox="0 0 24 24"><circle class="head" cx="12" cy="12" r="10.8"/><path class="hex" d="M12 5.4l5.7 3.3v6.6L12 18.6l-5.7-3.3V8.7z"/></svg>';
+  var SCREW = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.6" fill="url(#metal-edge)" stroke="#0a2044" stroke-width="1.6"/><circle cx="20" cy="20" r="15.2" fill="url(#metal-dome)" stroke="#5f6c84" stroke-width=".8"/><g class="slot"><path d="M17.2 9.5h5.6l.5 7.2 7.2.5v5.6l-7.2.5-.5 7.2h-5.6l-.5-7.2-7.2-.5v-5.6l7.2-.5z" fill="#0a2044" stroke="#f4f6fa" stroke-width="1" stroke-linejoin="round"/><path d="M20 13.5v13M13.5 20h13" stroke="#3d5075" stroke-width="1.4"/></g></svg>';
   var still = matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window);
   var bolter = still ? null : new IntersectionObserver(function (es) {
     es.forEach(function (e) {
@@ -106,4 +106,19 @@
     }
     if (bolter) { box.classList.add("loose"); bolter.observe(box); }
   });
+
+  // The gears turn with the scroll, meshed at their true 2:1 ratio.
+  var gears = document.getElementById("gears");
+  if (gears && !still) {
+    var parts = [].slice.call(gears.querySelectorAll("[data-ratio]")), queued = false;
+    window.addEventListener("scroll", function () {
+      if (queued) return; queued = true;
+      requestAnimationFrame(function () {
+        queued = false;
+        var r = gears.getBoundingClientRect();
+        if (!r.height || r.bottom < -200 || r.top > innerHeight + 200) return;
+        parts.forEach(function (g) { g.setAttribute("transform", "rotate(" + (+g.dataset.base + window.scrollY * 0.16 * g.dataset.ratio).toFixed(2) + ")"); });
+      });
+    }, { passive: true });
+  }
 })();
