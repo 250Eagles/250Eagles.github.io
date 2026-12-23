@@ -40,7 +40,7 @@
     renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   } catch (e) { failGracefully("WebGL unavailable"); return; }
 
-  var small = Math.min(innerWidth, innerHeight) <= 760;
+  var small = innerWidth <= 760 || innerHeight > innerWidth;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75));
   renderer.setClearColor(0x000000, 0);
   renderer.outputEncoding = THREE.sRGBEncoding;
@@ -561,7 +561,7 @@
   // ----- sizing -----
   function resize() {
     W = stage.clientWidth; Hs = stage.clientHeight;
-    small = Math.min(W, Hs) <= 760 || W < 760;
+    small = W <= 760 || Hs > W;   // phones and upright tablets; must match the story media query in style.css
     renderer.setSize(W, Hs, false);
     camera.aspect = W / Hs; camera.updateProjectionMatrix();
     planAll();

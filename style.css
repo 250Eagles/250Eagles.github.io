@@ -132,6 +132,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .beat-hero h1 { font-size: clamp(5.75rem, 14vw, 11.5rem); font-weight: 900; line-height: 0.86; }
 .beat-hero .lede { margin: 44px 0 32px; font-size: 1.15rem; line-height: 1.5; max-width: 25em; }
 
+@media (max-height: 740px) and (orientation: landscape) {
+  .beat-hero { top: calc(var(--nav-h) + 4vh); }
+  .beat-hero h1 { font-size: min(14vw, 23vh); }
+  .beat-hero .lede { margin: 28px 0 24px; }
+}
 .beat-side { top: 50%; max-width: 400px; }
 .beat-side::before {   /* keeps text readable where parts fly past */
   content: ""; position: absolute; inset: -48px -64px; z-index: -1; pointer-events: none;
@@ -149,7 +154,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   font-size: 14px; color: var(--on-ink); transition: opacity .3s ease-out;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (orientation: portrait) {
   .loader { left: 50%; top: 66%; }
   .stage.no-webgl .fallback { align-items: flex-end; justify-content: center; padding: 0 0 8vh; }
   .stage .fallback img { width: min(46vw, 200px); }
