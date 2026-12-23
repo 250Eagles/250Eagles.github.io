@@ -50,7 +50,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 /* ---------- nav ---------- */
 .topnav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 50;
-  background: rgba(250, 249, 246, 0.985);   /* a fully opaque bar makes Chromium clip the 3D canvas */
+  background: rgba(250, 249, 246, 0.996);   /* a fully opaque bar makes Chromium clip the 3D canvas */
   padding-top: env(safe-area-inset-top, 0px);
 }
 .topnav .wrap { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 18px; }
