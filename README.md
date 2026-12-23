@@ -14,5 +14,8 @@ Static site for GitHub Pages. No build step.
 Copy one `<div class="person">…</div>` block in `index.html`, change the photo path, role, and name.
 Keep Titus Li and Akshaj Sharma at the bottom of the list.
 
+## Screws
+Add `data-bolts` to any box in `index.html` and `script.js` puts a screw in each corner.
+
 ## Contact
 Both forms open an email to 250eaglesfirsttechchallenge@gmail.com (set in each form's `data-mailto`).

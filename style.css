@@ -176,10 +176,41 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .rail .prose p:last-child { margin: 0; }
 @media (max-width: 860px) { .rail > .wrap { grid-template-columns: minmax(0, 1fr); } .rail h2 { position: static; } }
 
+/* ===========================================================
+   PLATES + SCREWS: every box is a part bolted to the page.
+   script.js puts four hex screws on anything with data-bolts.
+   =========================================================== */
+.plate { position: relative; background: var(--surface); border: 2px solid var(--ink); border-radius: 10px; padding: clamp(52px, 5vw, 64px); }
+.rail.surface .plate { background: var(--bg); }
+[data-bolts] { position: relative; --screw: 28px; --inset: 12px; }
+.screw { position: absolute; z-index: 3; width: var(--screw); height: var(--screw); pointer-events: none; transform: rotate(var(--turn)); }
+.screw svg { display: block; width: 100%; height: 100%; }
+.screw .head { fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
+.screw .hex { fill: var(--ink); }
+.screw:nth-of-type(1) { left: var(--inset); top: var(--inset); --turn: 12deg; }
+.screw:nth-of-type(2) { right: var(--inset); bottom: var(--inset); --turn: 41deg; }
+.screw:nth-of-type(3) { right: var(--inset); top: var(--inset); --turn: -8deg; }
+.screw:nth-of-type(4) { left: var(--inset); bottom: var(--inset); --turn: 27deg; }
+.photo[data-bolts] { --screw: 22px; --inset: 8px; }
+.lead .photo[data-bolts] { --screw: 26px; --inset: 11px; }
+.cta[data-bolts] { --screw: clamp(26px, 3vw, 40px); --inset: clamp(14px, 1.8vw, 26px); }
+
+/* tightened corner to corner, the way you bolt down a real plate */
+.loose .screw { opacity: 0; transform: rotate(calc(var(--turn) - 300deg)) scale(1.5); }
+.screw { transition: transform .5s cubic-bezier(.2,.7,.2,1), opacity .15s ease-out; }
+.screw:nth-of-type(2) { transition-delay: .12s; }
+.screw:nth-of-type(3) { transition-delay: .24s; }
+.screw:nth-of-type(4) { transition-delay: .36s; }
+@media (max-width: 640px) {
+  .plate { padding: 52px 24px; }
+  .photo[data-bolts], .lead .photo[data-bolts] { --screw: 20px; --inset: 7px; }
+  .cta { padding: 72px 0; }
+}
+
 /* season road: a red NECTAR ball rolls the route as the line draws */
 .road { --t: 1.5s; --ease: cubic-bezier(.45,.05,.3,1); --last: 120px; list-style: none; margin: 0; padding: 0; position: relative; }
 .road li { position: relative; padding: 0 0 0 64px; min-height: 168px; }
-.road li:last-child { min-height: var(--last); }
+.road li:last-child { min-height: 0; }
 .road h3 { font-size: clamp(2rem, 3.4vw, 2.75rem); margin-bottom: 10px; }
 .road p { margin: 0; font-size: 1.1rem; }
 .road::before { content: ""; position: absolute; left: 15px; top: 18px; width: 2px; height: calc(100% - var(--last)); background: var(--ink); transform-origin: top; transition: transform var(--t) var(--ease); }
@@ -188,6 +219,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .road li > * { transition: opacity .3s ease-out, transform .3s ease-out; }
 .road li:nth-child(2) > * { transition-delay: .6s; }
 .road li:nth-child(3) > * { transition-delay: 1.2s; }
+@media (max-width: 640px) {
+  .road li { padding-left: 48px; }
+  .road li:not(:last-child) { min-height: 0; padding-bottom: 36px; }
+  .plate .road h3 { font-size: 1.65rem; }
+}
 .road.wait::before { transform: scaleY(0); }
 .road.wait::after { top: 2px; }
 .road.wait li > * { opacity: 0; transform: translateY(12px); }
@@ -228,7 +264,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .reach { min-width: 0; }
 .reach h2 { position: static; margin-bottom: 20px; }
 .reach a { font-weight: 600; overflow-wrap: anywhere; }
-form { display: grid; gap: 20px; max-width: 620px; }
+form { display: grid; gap: 20px; }
 .field label { display: block; font-weight: 600; margin-bottom: 8px; }
 .field input, .field select, .field textarea {
   width: 100%; min-height: 52px; padding: 12px 14px; border: 1px solid var(--ink-line); border-radius: var(--radius);

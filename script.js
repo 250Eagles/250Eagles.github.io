@@ -70,6 +70,15 @@
   // Season road: draws once, the first time it scrolls into view.
   // Without JS or with reduced motion it is simply shown complete.
   var road = document.getElementById("road");
+  // the ball stops level with the last event, however its text wraps
+  function fitRoad() {
+    var h = road && road.lastElementChild.offsetHeight;
+    if (h) road.style.setProperty("--last", h + "px");
+  }
+  fitRoad();
+  window.addEventListener("resize", fitRoad);
+  document.addEventListener("pagechange", fitRoad);
+  if (document.fonts) document.fonts.ready.then(fitRoad);
   if (road && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     road.classList.add("wait");
     var seen = new IntersectionObserver(function (es) {
@@ -78,4 +87,23 @@
     }, { threshold: 0.4 });
     seen.observe(road);
   }
+
+  // Four hex screws on every box marked data-bolts. They twist in the
+  // first time the box is seen; with reduced motion they are just there.
+  var SCREW = '<svg viewBox="0 0 24 24"><circle class="head" cx="12" cy="12" r="10.8"/><path class="hex" d="M12 5.4l5.7 3.3v6.6L12 18.6l-5.7-3.3V8.7z"/></svg>';
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window);
+  var bolter = still ? null : new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.remove("loose"); bolter.unobserve(e.target);
+    });
+  }, { threshold: 0.25 });
+  document.querySelectorAll("[data-bolts]").forEach(function (box) {
+    for (var i = 0; i < 4; i++) {
+      var sc = document.createElement("i");
+      sc.className = "screw"; sc.setAttribute("aria-hidden", "true"); sc.innerHTML = SCREW;
+      box.appendChild(sc);
+    }
+    if (bolter) { box.classList.add("loose"); bolter.observe(box); }
+  });
 })();
